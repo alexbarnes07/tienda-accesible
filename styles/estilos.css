@@ -19,6 +19,23 @@ body {
 
 a { color: #8FA33F; }
 
+/* Enlace para saltar al contenido principal */
+.saltar-contenido {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: #2B3318;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.saltar-contenido:focus {
+  top: 12px;
+}
+
 /* Cabecera y menú */
 .cabecera {
   display: flex;
