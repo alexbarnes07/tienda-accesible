@@ -6,7 +6,10 @@
 
 * { box-sizing: border-box; }
 
-*:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid #2B3318;
+  outline-offset: 2px;
+}
 
 body {
   margin: 0;
@@ -47,6 +50,8 @@ a { color: #4A5A1A; }
 }
 .saltar-contenido:focus {
   top: 12px;
+  outline: 3px solid #F0B84A;
+  outline-offset: 2px;
 }
 
 /* Cabecera y menú */
