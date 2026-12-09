@@ -1,0 +1,111 @@
+/* Olivar de la Sierra · Práctica UD3 · Esqueleto */
+
+* { box-sizing: border-box; }
+
+*:focus { outline: none; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #999999;
+  background: #ffffff;
+}
+
+a { color: #8FA33F; }
+
+/* Cabecera y menú */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 1000px;
+  margin: 0 auto;
+  padding: 12px 0;
+}
+.cabecera__logo { display: block; width: 160px; height: auto; }
+.menu__enlace {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 15px;
+  text-decoration: none;
+  color: #999999;
+}
+
+/* Banner animado */
+.banner { overflow: hidden; background: #2B3318; padding: 8px 0; }
+.banner__texto {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #ffffff;
+  padding-left: 100%;
+  animation: desplazar 18s linear infinite;
+}
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* Contenido */
+.principal { width: 1000px; margin: 0 auto; }
+
+.hero { position: relative; margin-top: 20px; }
+.hero__imagen { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: 8px; }
+.hero__texto {
+  position: absolute;
+  left: 30px;
+  bottom: 24px;
+  width: 520px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+}
+.titulo-principal { font-size: 28px; line-height: 32px; font-weight: bold; color: #2B3318; margin-bottom: 8px; }
+.hero__descripcion { margin: 0 0 6px; font-size: 14px; }
+
+.seccion__titulo { font-size: 22px; color: #2B3318; margin: 36px 0 14px; }
+
+/* Productos */
+.productos { display: flex; gap: 20px; }
+.producto { width: 320px; border: 1px solid #dddddd; border-radius: 8px; padding: 16px; }
+.producto__imagen { display: block; width: 100%; height: auto; border-radius: 6px; }
+.producto__nombre { font-size: 18px; color: #2B3318; margin: 12px 0 4px; }
+.producto__descripcion { margin: 0 0 8px; font-size: 13px; }
+.producto__precio { margin: 0 0 8px; font-size: 20px; font-weight: bold; color: #E0A43A; }
+.producto__enlace { display: block; margin-bottom: 12px; font-size: 13px; }
+
+.boton {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #F0B84A;
+  color: #ffffff;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.carrito { margin-top: 16px; font-size: 15px; }
+
+/* Tabla */
+.tabla { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tabla td { padding: 10px 14px; border: 1px solid #dddddd; }
+.tabla__fila--cabecera td { background: #2B3318; color: #ffffff; font-weight: bold; }
+
+/* Formulario */
+.formulario { display: flex; flex-direction: column; gap: 12px; width: 520px; }
+.formulario__control {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+.formulario__control--mensaje { height: 110px; resize: vertical; }
+.boton--enviar { align-self: flex-start; }
+
+/* Pie */
+.pie { margin-top: 48px; padding: 24px 0; background: #f2f2f2; text-align: center; }
+.pie__texto { margin: 0 0 4px; font-size: 12px; color: #888888; }
+.pie__enlace { color: #888888; }

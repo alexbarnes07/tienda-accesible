@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Document</title>
+  <link rel="stylesheet" href="styles/estilos.css">
+</head>
+<body>
+
+  <div class="cabecera">
+    <a href="#"><img class="cabecera__logo" src="img/logo.png" alt="logo.png"></a>
+    <div class="menu">
+      <a class="menu__enlace" href="#">Inicio</a>
+      <a class="menu__enlace" href="#">Aceites</a>
+      <a class="menu__enlace" href="#">Envíos</a>
+      <a class="menu__enlace" href="#">Contacto</a>
+    </div>
+  </div>
+
+  <div class="banner">
+    <span class="banner__texto">Envío gratis en pedidos superiores a 40 € · Cosecha temprana disponible · Recogida en la almazara</span>
+  </div>
+
+  <div class="principal">
+
+    <div class="hero">
+      <img class="hero__imagen" src="img/hero.jpg" alt="Fotografía de un olivar de la sierra cordobesa al atardecer">
+      <div class="hero__texto">
+        <div class="titulo-principal">Aceite de oliva virgen extra de Córdoba</div>
+        <p class="hero__descripcion">Elaborado en una almazara familiar de la Sierra Morena cordobesa. Cosechamos a mano y molemos en frío el mismo día.</p>
+        <p class="hero__descripcion">Descarga nuestro catálogo completo: <a href="#">haz clic aquí</a>.</p>
+      </div>
+    </div>
+
+    <h4 class="seccion__titulo">Nuestros aceites</h4>
+    <div class="productos">
+
+      <div class="producto">
+        <img class="producto__imagen" src="img/aceite-virgen.jpg">
+        <h2 class="producto__nombre">Virgen Extra Sierra</h2>
+        <p class="producto__descripcion">Equilibrado, con notas de hierba recién cortada y almendra verde.</p>
+        <p class="producto__precio">8,90 €</p>
+        <a class="producto__enlace" href="#">Más información</a>
+        <div class="boton" onclick="anadir('Virgen Extra Sierra')">Añadir al carrito</div>
+      </div>
+
+      <div class="producto">
+        <img class="producto__imagen" src="img/aceite-picual.jpg">
+        <h2 class="producto__nombre">Picual Cosecha Temprana</h2>
+        <p class="producto__descripcion">Intenso y afrutado, con un amargor y picor muy marcados.</p>
+        <p class="producto__precio">11,50 €</p>
+        <a class="producto__enlace" href="#">Más información</a>
+        <div class="boton" onclick="anadir('Picual Cosecha Temprana')">Añadir al carrito</div>
+      </div>
+
+      <div class="producto">
+        <img class="producto__imagen" src="img/aceite-ecologico.jpg">
+        <h2 class="producto__nombre">Ecológico Hojiblanca</h2>
+        <p class="producto__descripcion">Suave y dulce, ideal para ensaladas, pescados y repostería.</p>
+        <p class="producto__precio">9,80 €</p>
+        <a class="producto__enlace" href="#">Más información</a>
+        <div class="boton" onclick="anadir('Ecológico Hojiblanca')">Añadir al carrito</div>
+      </div>
+
+    </div>
+
+    <p class="carrito">Carrito: <span id="carrito">0</span> productos</p>
+
+    <h4 class="seccion__titulo">Gastos de envío</h4>
+    <table class="tabla">
+      <tr class="tabla__fila tabla__fila--cabecera">
+        <td>Zona</td>
+        <td>Plazo de entrega</td>
+        <td>Precio</td>
+      </tr>
+      <tr class="tabla__fila">
+        <td>Península</td>
+        <td>24-48 horas</td>
+        <td>4,90 €</td>
+      </tr>
+      <tr class="tabla__fila">
+        <td>Baleares</td>
+        <td>48-72 horas</td>
+        <td>7,90 €</td>
+      </tr>
+      <tr class="tabla__fila">
+        <td>Canarias</td>
+        <td>5-7 días</td>
+        <td>12,90 €</td>
+      </tr>
+    </table>
+
+    <h4 class="seccion__titulo">Contacto</h4>
+    <form class="formulario" action="#" method="post">
+      <input class="formulario__control" type="text" id="nombre" name="nombre" placeholder="Nombre">
+      <input class="formulario__control" type="text" id="correo" name="correo" placeholder="Correo electrónico">
+      <input class="formulario__control" type="text" id="telefono" name="telefono" placeholder="Teléfono">
+      <textarea class="formulario__control formulario__control--mensaje" id="mensaje" name="mensaje" placeholder="Mensaje"></textarea>
+      <div class="boton boton--enviar" onclick="enviar()">Enviar mensaje</div>
+    </form>
+
+  </div>
+
+  <div class="pie">
+    <p class="pie__texto">© 2026 Olivar de la Sierra · Almazara familiar · Córdoba</p>
+    <p class="pie__texto"><a class="pie__enlace" href="#">Aviso legal</a> · <a class="pie__enlace" href="#">Privacidad</a> · <a class="pie__enlace" href="#">Cookies</a></p>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
