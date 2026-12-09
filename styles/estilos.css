@@ -1,4 +1,8 @@
-/* Olivar de la Sierra · Práctica UD3 · Esqueleto */
+/*
+ * Realizado por: A.Barnes
+ * 09/12/2026 // 20:23
+ */
+/* Olivar de la Sierra · Práctica UD3 · Estilos accesibles */
 
 * { box-sizing: border-box; }
 
@@ -62,7 +66,7 @@ a { color: #8FA33F; }
   background: rgba(255, 255, 255, 0.92);
   border-radius: 8px;
 }
-.titulo-principal { font-size: 28px; line-height: 32px; font-weight: bold; color: #2B3318; margin-bottom: 8px; }
+.titulo-principal { font-size: 28px; line-height: 32px; font-weight: bold; color: #2B3318; margin: 0 0 8px; }
 .hero__descripcion { margin: 0 0 6px; font-size: 14px; }
 
 .seccion__titulo { font-size: 22px; color: #2B3318; margin: 36px 0 14px; }
