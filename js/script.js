@@ -12,31 +12,64 @@ function anadir(nombre) {
   document.getElementById('carrito').textContent = totalCarrito;
 }
 
-// Valida el formulario de contacto
+// Muestra u oculta el error accesible de un campo
+function marcarError(campo, contenedorError, mensaje) {
+  if (mensaje) {
+    campo.classList.add('formulario__control--error');
+    campo.setAttribute('aria-invalid', 'true');
+    contenedorError.textContent = 'Error: ' + mensaje;
+  } else {
+    campo.classList.remove('formulario__control--error');
+    campo.removeAttribute('aria-invalid');
+    contenedorError.textContent = '';
+  }
+}
+
+// Valida el formulario de contacto con mensajes concretos por campo
 function enviar(evento) {
   if (evento) {
     evento.preventDefault();
   }
   var nombre = document.getElementById('nombre');
   var correo = document.getElementById('correo');
-  var campos = [nombre, correo];
-  var correcto = true;
+  var errorNombre = document.getElementById('error-nombre');
+  var errorCorreo = document.getElementById('error-correo');
+  var estado = document.getElementById('estado-formulario');
+  var primerError = null;
+  var errores = 0;
 
-  for (var i = 0; i < campos.length; i++) {
-    if (campos[i].value.trim() === '') {
-      campos[i].style.borderColor = 'red';
-      correcto = false;
-    } else {
-      campos[i].style.borderColor = '';
-    }
+  if (nombre.value.trim() === '') {
+    marcarError(nombre, errorNombre, 'escribe tu nombre para poder responderte.');
+    primerError = nombre;
+    errores++;
+  } else {
+    marcarError(nombre, errorNombre, '');
   }
 
-  if (!correcto) {
-    alert('Hay errores en el formulario');
+  var valorCorreo = correo.value.trim();
+  var formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (valorCorreo === '') {
+    marcarError(correo, errorCorreo, 'introduce tu correo electrónico.');
+    if (!primerError) primerError = correo;
+    errores++;
+  } else if (!formatoCorreo.test(valorCorreo)) {
+    marcarError(correo, errorCorreo, 'introduce un correo válido con @ y dominio (por ejemplo, nombre@ejemplo.es).');
+    if (!primerError) primerError = correo;
+    errores++;
+  } else {
+    marcarError(correo, errorCorreo, '');
+  }
+
+  if (errores > 0) {
+    estado.className = 'formulario__estado formulario__estado--error';
+    estado.textContent = 'No se ha podido enviar el mensaje: hay ' + errores + (errores === 1 ? ' campo con error.' : ' campos con error.');
+    primerError.focus();
     return;
   }
 
-  alert('Mensaje enviado');
+  estado.className = 'formulario__estado formulario__estado--ok';
+  estado.textContent = 'Mensaje enviado correctamente. Gracias por contactar con Olivar de la Sierra.';
+  evento.target.reset();
 }
 
 var formulario = document.getElementById('formulario-contacto');

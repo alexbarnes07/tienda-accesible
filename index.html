@@ -108,15 +108,17 @@ Realizado por: A.Barnes
     <section id="contacto">
       <h2 class="seccion__titulo">Contacto</h2>
       <p class="formulario__nota">Los campos marcados con * son obligatorios.</p>
-      <form class="formulario" id="formulario-contacto" action="#" method="post">
+      <form class="formulario" id="formulario-contacto" action="#" method="post" novalidate>
         <div class="formulario__grupo">
           <label class="formulario__etiqueta" for="nombre">Nombre <span aria-hidden="true">*</span></label>
-          <input class="formulario__control" type="text" id="nombre" name="nombre" autocomplete="name" required>
+          <input class="formulario__control" type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required>
+          <p class="formulario__error" id="error-nombre"></p>
         </div>
 
         <div class="formulario__grupo">
           <label class="formulario__etiqueta" for="correo">Correo electrónico <span aria-hidden="true">*</span></label>
-          <input class="formulario__control" type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@ejemplo.es" required>
+          <input class="formulario__control" type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@ejemplo.es" aria-describedby="error-correo" required>
+          <p class="formulario__error" id="error-correo"></p>
         </div>
 
         <div class="formulario__grupo">
@@ -130,6 +132,7 @@ Realizado por: A.Barnes
         </div>
 
         <button type="submit" class="boton boton--enviar">Enviar mensaje</button>
+        <p class="formulario__estado" id="estado-formulario"></p>
       </form>
     </section>
 

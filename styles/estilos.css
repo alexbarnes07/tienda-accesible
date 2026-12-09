@@ -168,6 +168,13 @@ a { color: #4A5A1A; }
   border-radius: 6px;
 }
 .formulario__control--mensaje { min-height: 110px; resize: vertical; }
+.formulario__control--error { border: 2px solid #B00020; }
+.formulario__error { margin: 0; font-size: 0.9rem; font-weight: bold; color: #B00020; }
+.formulario__error:empty { display: none; }
+.formulario__estado { margin: 4px 0 0; font-size: 0.95rem; font-weight: bold; }
+.formulario__estado:empty { display: none; }
+.formulario__estado--ok { color: #2B5B1E; }
+.formulario__estado--error { color: #B00020; }
 .boton--enviar { align-self: flex-start; }
 
 /* Pie */
