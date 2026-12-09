@@ -82,6 +82,20 @@ a { color: #4A5A1A; }
 
 /* Banner animado */
 .banner { overflow: hidden; background: #2B3318; padding: 8px 0; }
+.banner__contenedor {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.banner__pista {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
 .banner__texto {
   display: inline-block;
   white-space: nowrap;
@@ -90,9 +104,41 @@ a { color: #4A5A1A; }
   padding-left: 100%;
   animation: desplazar 18s linear infinite;
 }
+.banner--pausado .banner__texto {
+  animation-play-state: paused;
+}
+.banner__pausa {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2B3318;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.banner__pausa:hover {
+  background: #3E4A24;
+}
+.banner__pausa:focus-visible {
+  outline: 3px solid #F0B84A;
+  outline-offset: 2px;
+}
 @keyframes desplazar {
   from { transform: translateX(0); }
   to   { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner__texto {
+    animation: none;
+    padding-left: 0;
+    white-space: normal;
+  }
+  .banner__pausa {
+    display: none;
+  }
 }
 
 /* Contenido */

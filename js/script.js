@@ -76,3 +76,14 @@ var formulario = document.getElementById('formulario-contacto');
 if (formulario) {
   formulario.addEventListener('submit', enviar);
 }
+
+// Permite pausar o reanudar la animación del banner de avisos
+var btnPausaBanner = document.getElementById('btn-pausa-banner');
+var bannerAvisos = document.getElementById('banner-avisos');
+if (btnPausaBanner && bannerAvisos) {
+  btnPausaBanner.addEventListener('click', function () {
+    var pausado = bannerAvisos.classList.toggle('banner--pausado');
+    btnPausaBanner.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+    btnPausaBanner.textContent = pausado ? 'Reanudar avisos' : 'Pausar avisos';
+  });
+}

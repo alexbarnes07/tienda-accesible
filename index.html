@@ -23,8 +23,13 @@ Realizado por: A.Barnes
     </nav>
   </header>
 
-  <aside class="banner" aria-label="Avisos y promociones">
-    <span class="banner__texto">Envío gratis en pedidos superiores a 40 € · Cosecha temprana disponible · Recogida en la almazara</span>
+  <aside class="banner" id="banner-avisos" aria-label="Avisos y promociones">
+    <div class="banner__contenedor">
+      <div class="banner__pista">
+        <span class="banner__texto">Envío gratis en pedidos superiores a 40 € · Cosecha temprana disponible · Recogida en la almazara</span>
+      </div>
+      <button type="button" class="banner__pausa" id="btn-pausa-banner" aria-pressed="false">Pausar avisos</button>
+    </div>
   </aside>
 
   <main class="principal" id="contenido-principal" tabindex="-1">
