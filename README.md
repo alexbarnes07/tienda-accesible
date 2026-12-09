@@ -55,49 +55,93 @@ Herramienta utilizada (axe DevTools, WAVE o Lighthouse): **Lighthouse (pestaña 
   ![Auditoría Lighthouse después](capturas/lighthouse-despues.png)
 
 - Problemas que la herramienta **no** detectó y que encontraste tú (indica cuáles y cómo los encontraste):
+
   Lighthouse solo detectó **6 de las 14 mejoras** (y algunas solo parcialmente). Los demás problemas los encontré revisando el código y probando la página con teclado, zoom y lector de pantalla, porque requieren criterio humano y contexto que un algoritmo no puede evaluar:
+
   1. **Título genérico `Document` (Mejora 2)**: lo vi en la pestaña del navegador y en `<head>`. Lighthouse no avisa porque solo comprueba que `<title>` exista y no esté vacío, no si describe la página.
+
   2. **`alt="logo.png"` y el `alt` innecesario de `hero.jpg` (parte de Mejora 3)**: los detecté leyendo el HTML y escuchando con Orca. Lighthouse solo comprueba si falta el atributo `alt`, pero no entiende que `"logo.png"` es un nombre de fichero ni que la imagen del hero es decorativa.
+
   3. **Falta de enlace «Saltar al contenido principal» (Mejora 6)**: lo vi al pulsar Tab desde el principio y tener que pasar siempre por el menú. Lighthouse no evalúa si hay skip link.
+
   4. **Enlaces poco descriptivos `haz clic aquí` y tres `Más información` repetidos (Mejora 7)**: los detecté leyendo el HTML y la lista de enlaces. Para la herramienta todos tienen texto, así que los da por válidos aunque fuera de contexto no digan nada.
+
   5. **Eliminación del foco con `*:focus { outline: none; }` (Mejora 9)**: al navegar con Tab era imposible ver dónde estaba el cursor y al mirar `estilos.css` apareció la regla en la línea 5. Las herramientas automáticas no prueban si el foco se ve al tabular.
+
   6. **Anchos fijos en píxeles que rompen el zoom al 200 % y 400 % (Mejora 11)**: al reducir la ventana a 320 px aparecía un scroll horizontal de 1000 px y el hero se cortaba. Lighthouse no simula reajuste de contenido ni ampliación de texto.
+
   7. **Tabla de envíos sin `<caption>`, `<thead>` ni `<th>` (Mejora 12)**: la vi al revisar el HTML y comprobar cómo leía Orca las celdas sin asociarlas a su columna. Una herramienta automática no distingue bien cuándo una tabla solo con `<td>` es realmente de datos.
+
   8. **Botones hechos con `<div class="boton" onclick="...">` (Mejora 13)**: al recorrer la web con Tab se saltaba los 3 botones de «Añadir al carrito» y el de «Enviar mensaje». Lighthouse no analiza eventos `onclick` en `<div>` para saber que pretenden ser botones.
+
   9. **Campos del formulario sin `<label>` (Mejora 14)**: Lighthouse no marcó error porque el `placeholder` le sirve de respaldo para el nombre accesible, pero al escribir dentro del campo la etiqueta desaparece y no había `<label>` ni tipos `email`/`tel`.
+
   10. **Validación solo por borde rojo, falta de comprobación de `@`, banner animado sin pausa y carrito sin `aria-live` (Mejora 15 y Retos A y B)**: solo salen al enviar el formulario con errores, observar la marquesina en movimiento y añadir productos con Orca activado.
 
 ## 4. Pruebas manuales
 
 (Marca con una X lo que has comprobado y anota qué has visto.)
 
-- [x] Recorrer la página solo con el teclado (Tab, Mayús+Tab, Enter y Espacio):
-  Antes de las mejoras no se veía en qué elemento estaba el foco (`outline: none`), el primer Tab caía directamente en el logo sin poder saltar el menú, y los 4 botones (`Añadir al carrito` y `Enviar mensaje`) eran completamente inaccesibles porque eran `<div>`. Después de los cambios he recorrido los 22 controles interactivos con Tab y Mayús+Tab en el orden visual lógico; el primer Tab muestra «Saltar al contenido principal» con borde amarillo, todos los enlaces, botones y campos muestran un contorno visible de 3 px, el botón «Pausar avisos» funciona con Espacio y Enter, y los botones del carrito y del formulario responden bien con Enter y Espacio.
-- [x] Ampliar la página al 200 % y a 400 % (ancho equivalente de 320 px):
-  Antes, al poner la ventana a 320 px de ancho (o hacer zoom al 400 %), la página mantenía 1000 px fijos y obligaba a hacer scroll horizontal, las tarjetas se salían de pantalla y la caja del hero tapaba todo. Tras quitar los anchos fijos y pasar a diseño fluido con unidades `rem`, tanto al 200 % (640 px) como al 400 % (320 px) no aparece ninguna barra de desplazamiento horizontal (`scrollWidth` igual a `clientWidth`), la caja del hero se coloca limpiamente debajo de la imagen, los productos se apilan en columna y la tabla de envíos y el formulario se leen enteros sin recortes.
-- [x] Probar el formulario con errores (vacío y con un correo sin @):
-  Antes, al enviarlo vacío solo ponía un borde rojo fino y sacaba una alerta genérica («Hay errores en el formulario»), y si ponías un correo sin `@` lo daba por bueno. Ahora, al enviarlo vacío marca `aria-invalid="true"` en Nombre y Correo, mueve el foco al campo Nombre, muestra en rojo oscuro el texto concreto debajo de cada campo (`Error: escribe tu nombre...` y `Error: introduce tu correo electrónico.`) y anuncia el total de errores en `#estado-formulario`. Si relleno Nombre y escribo un correo sin `@` (por ejemplo `correo-sin-arroba`), quita el error de Nombre, lleva el foco a Correo y muestra `Error: introduce un correo válido con @ y dominio (por ejemplo, nombre@ejemplo.es).`. Al poner datos válidos envía, limpia el formulario y muestra el mensaje de confirmación.
-- [x] Escuchar la página con un lector de pantalla (Orca en Linux, NVDA en Windows) durante al menos un minuto:
+- [x] **Recorrer la página solo con el teclado (Tab, Mayús+Tab, Enter y Espacio):**
+
+  Antes de las mejoras no se veía en qué elemento estaba el foco (`outline: none`), el primer Tab caía directamente en el logo sin poder saltar el menú, y los 4 botones (`Añadir al carrito` y `Enviar mensaje`) eran completamente inaccesibles porque eran `<div>`.
+
+  Después de los cambios he recorrido los 22 controles interactivos con Tab y Mayús+Tab en el orden visual lógico; el primer Tab muestra «Saltar al contenido principal» con borde amarillo, todos los enlaces, botones y campos muestran un contorno visible de 3 px, el botón «Pausar avisos» funciona con Espacio y Enter, y los botones del carrito y del formulario responden bien con Enter y Espacio.
+
+- [x] **Ampliar la página al 200 % y a 400 % (ancho equivalente de 320 px):**
+
+  Antes, al poner la ventana a 320 px de ancho (o hacer zoom al 400 %), la página mantenía 1000 px fijos y obligaba a hacer scroll horizontal, las tarjetas se salían de pantalla y la caja del hero tapaba todo.
+
+  Tras quitar los anchos fijos y pasar a diseño fluido con unidades `rem`, tanto al 200 % (640 px) como al 400 % (320 px) no aparece ninguna barra de desplazamiento horizontal (`scrollWidth` igual a `clientWidth`), la caja del hero se coloca limpiamente debajo de la imagen, los productos se apilan en columna y la tabla de envíos y el formulario se leen enteros sin recortes.
+
+- [x] **Probar el formulario con errores (vacío y con un correo sin @):**
+
+  Antes, al enviarlo vacío solo ponía un borde rojo fino y sacaba una alerta genérica («Hay errores en el formulario»), y si ponías un correo sin `@` lo daba por bueno.
+
+  Ahora, al enviarlo vacío marca `aria-invalid="true"` en Nombre y Correo, mueve el foco al campo Nombre, muestra en rojo oscuro el texto concreto debajo de cada campo (`Error: escribe tu nombre...` y `Error: introduce tu correo electrónico.`) y anuncia el total de errores en `#estado-formulario`.
+
+  Si relleno Nombre y escribo un correo sin `@` (por ejemplo `correo-sin-arroba`), quita el error de Nombre, lleva el foco a Correo y muestra `Error: introduce un correo válido con @ y dominio (por ejemplo, nombre@ejemplo.es).`. Al poner datos válidos envía, limpia el formulario y muestra el mensaje de confirmación.
+
+- [x] **Escuchar la página con un lector de pantalla (Orca en Linux, NVDA en Windows) durante al menos un minuto:**
+
   Probado con **Orca en Linux** comparando el esqueleto inicial con la versión corregida:
+
   - **Título e idioma**: antes anunciaba «Document» sin idioma definido; ahora lee en español «Olivar de la Sierra · Aceite de oliva virgen extra de Córdoba» (Mejoras 1 y 2).
+
   - **Navegación y regiones**: antes no había puntos de referencia ni enlace de salto y el logo se leía como «logo.png, enlace»; ahora lo primero es «Saltar al contenido principal, enlace», luego la cabecera con «Olivar de la Sierra, volver al inicio, enlace», la región «Navegación principal» y la región principal `<main>` (Mejoras 3, 4 y 6).
+
   - **Imágenes**: antes leía la portada decorativa («Fotografía de un olivar...») y no daba descripción útil de las 3 botellas; ahora omite la imagen de fondo del hero y describe cada botella («Botella de aceite de oliva virgen extra Virgen Extra Sierra», etc.) (Mejora 3).
+
   - **Encabezados y enlaces**: antes el título principal se leía como texto plano y luego saltaba a «Nuestros aceites, encabezado nivel 4» seguido de «Virgen Extra Sierra, encabezado nivel 2», y los enlaces sonaban como «haz clic aquí» y tres «Más información» idénticos; ahora anuncia `h1` en el título principal, `h2` en las secciones y `h3` en cada aceite, y los enlaces dicen «catálogo completo de aceites» y «Más información sobre [nombre del aceite]» (Mejoras 5 y 7).
+
   - **Botones y carrito**: antes los «Añadir al carrito» y «Enviar mensaje» se leían como texto estático y no se podían pulsar con teclado, y al añadir un producto no sonaba nada; ahora Orca los anuncia como botones diferenciados («Añadir al carrito Virgen Extra Sierra, botón») y al pulsarlos lee en voz alta «Virgen Extra Sierra añadido al carrito. Total: 1 producto.» gracias a `aria-live="polite"` (Mejora 13 y Reto B).
+
   - **Tabla y formulario**: antes las celdas de envíos se leían sueltas sin saber si eran plazo o precio y los campos no avisaban de obligatoriedad ni errores concretos; ahora anuncia el título de la tabla y los encabezados de fila/columna, indica qué campos son obligatorios («Nombre, cuadro de texto, obligatorio») y lee los mensajes de error asociados al recibir el foco (Mejoras 12, 14 y 15).
 
 ## 5. Reflexión
 
-1. ¿Qué mejora crees que beneficia a más tipos de usuarios? Razónalo:
-   Creo que la combinación del **contraste de color** (Mejora 8) junto con el **diseño fluido para zoom y pantallas pequeñas** (Mejora 11), aunque si elijo una sola me quedo con el **contraste de color**. No solo ayuda a personas con baja visión, presbicia o daltonismo, sino también a cualquier persona que entre desde el móvil en la calle con sol, en un monitor con poco brillo o con la vista cansada. En la plantilla original casi todo el texto estaba en gris `#999999` y los botones amarillos tenían letras blancas casi ilegibles, así que arreglarlo mejora al instante la experiencia de prácticamente el 100 % de quienes visitan la tienda.
+1. **¿Qué mejora crees que beneficia a más tipos de usuarios? Razónalo:**
 
-2. ¿Por qué un `<div onclick="...">` no equivale a un `<button>`? Pon al menos tres diferencias:
-   1. **Acceso por teclado**: un `<button>` entra automáticamente en el orden de tabulación (`Tab`), mientras que un `<div>` no recibe foco salvo que le pongas manualmente `tabindex="0"`.
-   2. **Activación con teclas**: un `<button>` nativo se activa tanto con `Enter` como con la barra espaciadora (`Espacio`) sin código extra; un `<div>` con `onclick` solo responde al clic del ratón (habría que programar a mano eventos `keydown` para ambas teclas).
-   3. **Semántica para lectores de pantalla**: un `<button>` expone de forma nativa el rol de «botón» al árbol de accesibilidad para que Orca o NVDA avisen al usuario de que es pulsable, mientras que un `<div>` se anuncia como texto plano sin ninguna indicación interactiva (además de perder funciones nativas como `type="submit"` o el atributo `disabled`).
+   Creo que la combinación del **contraste de color** (Mejora 8) junto con el **diseño fluido para zoom y pantallas pequeñas** (Mejora 11), aunque si elijo una sola me quedo con el **contraste de color**.
 
-3. ¿Qué no puede detectar una herramienta automática y por qué sigue siendo necesaria la revisión manual?
-   Una herramienta automática como Lighthouse solo puede comprobar reglas objetivas en el código o en estilos calculados (si falta `lang`, si falta un `alt`, si el ratio de contraste es menor de 4,5:1 o si `viewport` bloquea el zoom). Pero **no entiende el significado ni usa la web como una persona**: no sabe si `alt="logo.png"` describe la imagen, si `<title>Document</title>` tiene sentido, si «haz clic aquí» se entiende fuera de contexto, si un `<div>` con `onclick` pretendía ser un botón, si al pulsar Tab se ve el foco, si al ampliar al 400 % el diseño se rompe o si un mensaje de error ayuda de verdad a corregir un fallo. Por eso sacar 100 en Lighthouse es un buen mínimo, pero nunca sustituye probar con teclado, zoom y lector de pantalla.
+   No solo ayuda a personas con baja visión, presbicia o daltonismo, sino también a cualquier persona que entre desde el móvil en la calle con sol, en un monitor con poco brillo o con la vista cansada. En la plantilla original casi todo el texto estaba en gris `#999999` y los botones amarillos tenían letras blancas casi ilegibles, así que arreglarlo mejora al instante la experiencia de prácticamente el 100 % de quienes visitan la tienda.
 
-4. ¿Qué nivel de conformidad WCAG (A, AA o AAA) crees que cumple ahora la página? ¿Qué más comprobarías para afirmarlo?
-   Ahora mismo la página cumple **WCAG 2.1 nivel AA** en los aspectos evaluados de esta práctica (incluye todos los criterios de nivel A aplicados como `1.1.1`, `1.3.1`, `2.1.1`, `2.2.2`, `2.4.1`, `2.4.2`, `2.4.4`, `3.1.1`, `3.3.1`, `3.3.2` y los de nivel AA como `1.4.3`, `1.4.4`, `1.4.10`, `2.4.7` y `4.1.3`), pero no llegaría a AAA (por ejemplo, AAA exige contraste mínimo de 7:1 en todo el texto normal, incluido el precio `#875800` que está en 6,07:1). Para poder certificar formalmente el nivel AA en una web real, comprobaría además el espaciado de texto personalizado (`1.4.12`), el contraste de todos los estados hover/focus y bordes en modo de alto contraste de Windows, la navegación en otros navegadores y lectores de pantalla (NVDA en Windows, VoiceOver en macOS/iOS y TalkBack en Android), y haría pruebas reales con usuarios con discapacidad.
+2. **¿Por qué un `<div onclick="...">` no equivale a un `<button>`? Pon al menos tres diferencias:**
+
+   - **Acceso por teclado**: un `<button>` entra automáticamente en el orden de tabulación (`Tab`), mientras que un `<div>` no recibe foco salvo que le pongas manualmente `tabindex="0"`.
+
+   - **Activación con teclas**: un `<button>` nativo se activa tanto con `Enter` como con la barra espaciadora (`Espacio`) sin código extra; un `<div>` con `onclick` solo responde al clic del ratón (habría que programar a mano eventos `keydown` para ambas teclas).
+
+   - **Semántica para lectores de pantalla**: un `<button>` expone de forma nativa el rol de «botón» al árbol de accesibilidad para que Orca o NVDA avisen al usuario de que es pulsable, mientras que un `<div>` se anuncia como texto plano sin ninguna indicación interactiva (además de perder funciones nativas como `type="submit"` o el atributo `disabled`).
+
+3. **¿Qué no puede detectar una herramienta automática y por qué sigue siendo necesaria la revisión manual?**
+
+   Una herramienta automática como Lighthouse solo puede comprobar reglas objetivas en el código o en estilos calculados (si falta `lang`, si falta un `alt`, si el ratio de contraste es menor de 4,5:1 o si `viewport` bloquea el zoom).
+
+   Sin embargo, **no entiende el significado ni usa la web como una persona**: no sabe si `alt="logo.png"` describe la imagen, si `<title>Document</title>` tiene sentido, si «haz clic aquí» se entiende fuera de contexto, si un `<div>` con `onclick` pretendía ser un botón, si al pulsar Tab se ve el foco, si al ampliar al 400 % el diseño se rompe o si un mensaje de error ayuda de verdad a corregir un fallo. Por eso sacar 100 en Lighthouse es un buen mínimo, pero nunca sustituye probar con teclado, zoom y lector de pantalla.
+
+4. **¿Qué nivel de conformidad WCAG (A, AA o AAA) crees que cumple ahora la página? ¿Qué más comprobarías para afirmarlo?**
+
+   Ahora mismo la página cumple **WCAG 2.1 nivel AA** en los aspectos evaluados de esta práctica (incluye todos los criterios de nivel A aplicados como `1.1.1`, `1.3.1`, `2.1.1`, `2.2.2`, `2.4.1`, `2.4.2`, `2.4.4`, `3.1.1`, `3.3.1`, `3.3.2` y los de nivel AA como `1.4.3`, `1.4.4`, `1.4.10`, `2.4.7` y `4.1.3`), pero no llegaría a AAA (por ejemplo, AAA exige contraste mínimo de 7:1 en todo el texto normal, incluido el precio `#875800` que está en 6,07:1).
+
+   Para poder certificar formalmente el nivel AA en una web real, comprobaría además el espaciado de texto personalizado (`1.4.12`), el contraste de todos los estados hover/focus y bordes en modo de alto contraste de Windows, la navegación en otros navegadores y lectores de pantalla (NVDA en Windows, VoiceOver en macOS/iOS y TalkBack en Android), y haría pruebas reales con usuarios con discapacidad.
