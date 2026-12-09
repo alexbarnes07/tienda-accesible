@@ -48,7 +48,7 @@ Realizado por: A.Barnes
           <p class="producto__descripcion">Equilibrado, con notas de hierba recién cortada y almendra verde.</p>
           <p class="producto__precio">8,90 €</p>
           <a class="producto__enlace" href="#producto-sierra">Más información<span class="sr-only"> sobre Virgen Extra Sierra</span></a>
-          <div class="boton" onclick="anadir('Virgen Extra Sierra')">Añadir al carrito</div>
+          <button type="button" class="boton" onclick="anadir('Virgen Extra Sierra')">Añadir al carrito<span class="sr-only"> Virgen Extra Sierra</span></button>
         </article>
 
         <article class="producto" id="producto-picual">
@@ -57,7 +57,7 @@ Realizado por: A.Barnes
           <p class="producto__descripcion">Intenso y afrutado, con un amargor y picor muy marcados.</p>
           <p class="producto__precio">11,50 €</p>
           <a class="producto__enlace" href="#producto-picual">Más información<span class="sr-only"> sobre Picual Cosecha Temprana</span></a>
-          <div class="boton" onclick="anadir('Picual Cosecha Temprana')">Añadir al carrito</div>
+          <button type="button" class="boton" onclick="anadir('Picual Cosecha Temprana')">Añadir al carrito<span class="sr-only"> Picual Cosecha Temprana</span></button>
         </article>
 
         <article class="producto" id="producto-ecologico">
@@ -66,7 +66,7 @@ Realizado por: A.Barnes
           <p class="producto__descripcion">Suave y dulce, ideal para ensaladas, pescados y repostería.</p>
           <p class="producto__precio">9,80 €</p>
           <a class="producto__enlace" href="#producto-ecologico">Más información<span class="sr-only"> sobre Ecológico Hojiblanca</span></a>
-          <div class="boton" onclick="anadir('Ecológico Hojiblanca')">Añadir al carrito</div>
+          <button type="button" class="boton" onclick="anadir('Ecológico Hojiblanca')">Añadir al carrito<span class="sr-only"> Ecológico Hojiblanca</span></button>
         </article>
 
       </div>
@@ -107,12 +107,12 @@ Realizado por: A.Barnes
 
     <section id="contacto">
       <h2 class="seccion__titulo">Contacto</h2>
-    <form class="formulario" action="#" method="post">
+    <form class="formulario" id="formulario-contacto" action="#" method="post">
       <input class="formulario__control" type="text" id="nombre" name="nombre" placeholder="Nombre">
       <input class="formulario__control" type="text" id="correo" name="correo" placeholder="Correo electrónico">
       <input class="formulario__control" type="text" id="telefono" name="telefono" placeholder="Teléfono">
       <textarea class="formulario__control formulario__control--mensaje" id="mensaje" name="mensaje" placeholder="Mensaje"></textarea>
-      <div class="boton boton--enviar" onclick="enviar()">Enviar mensaje</div>
+      <button type="submit" class="boton boton--enviar">Enviar mensaje</button>
     </form>
     </section>
 

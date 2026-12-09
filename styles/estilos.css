@@ -129,7 +129,10 @@ a { color: #4A5A1A; }
   padding: 10px 18px;
   background: #F0B84A;
   color: #2B3318;
+  font-family: inherit;
+  font-size: 0.95rem;
   font-weight: bold;
+  border: none;
   border-radius: 6px;
   cursor: pointer;
 }

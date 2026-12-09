@@ -1,4 +1,8 @@
-// Olivar de la Sierra · Práctica UD3 · Esqueleto
+/*
+ * Realizado por: A.Barnes
+ * 09/12/2026 // 20:24
+ */
+// Olivar de la Sierra · Práctica UD3 · Lógica accesible
 
 var totalCarrito = 0;
 
@@ -9,7 +13,10 @@ function anadir(nombre) {
 }
 
 // Valida el formulario de contacto
-function enviar() {
+function enviar(evento) {
+  if (evento) {
+    evento.preventDefault();
+  }
   var nombre = document.getElementById('nombre');
   var correo = document.getElementById('correo');
   var campos = [nombre, correo];
@@ -30,4 +37,9 @@ function enviar() {
   }
 
   alert('Mensaje enviado');
+}
+
+var formulario = document.getElementById('formulario-contacto');
+if (formulario) {
+  formulario.addEventListener('submit', enviar);
 }
