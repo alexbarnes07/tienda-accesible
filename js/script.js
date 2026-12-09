@@ -6,10 +6,15 @@
 
 var totalCarrito = 0;
 
-// Añade un producto al carrito y actualiza el contador
+// Añade un producto al carrito, actualiza el contador y avisa a lectores de pantalla
 function anadir(nombre) {
   totalCarrito = totalCarrito + 1;
   document.getElementById('carrito').textContent = totalCarrito;
+  var aviso = document.getElementById('aviso-carrito');
+  if (aviso) {
+    var textoProductos = totalCarrito === 1 ? '1 producto' : totalCarrito + ' productos';
+    aviso.textContent = nombre + ' añadido al carrito. Total: ' + textoProductos + '.';
+  }
 }
 
 // Muestra u oculta el error accesible de un campo
